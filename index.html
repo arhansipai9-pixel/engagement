@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arhan & Salomi — Ring Ceremony</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Guest personalisation banner (populated by JS from ?guest=Name&seats=N) -->
+  <div id="guest-banner" hidden>
+    <div class="guest-banner-inner">
+      <span class="guest-banner-greeting" id="guest-greeting"></span>
+      <span class="guest-banner-seats" id="guest-seats"></span>
+      <button class="guest-banner-close" id="guest-banner-close" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Cursor sparkle -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <!-- Scroll progress ring -->
+  <div id="scroll-progress-wrap">
+    <svg id="scroll-ring" viewBox="0 0 60 60" width="60" height="60">
+      <circle class="track" cx="30" cy="30" r="26"/>
+      <circle class="fill" id="progress-circle" cx="30" cy="30" r="26"/>
+    </svg>
+    <span class="monogram">A&S</span>
+  </div>
+
+  <!-- Music toggle -->
+  <button id="music-btn" aria-label="Toggle music">
+    <span class="equalizer">
+      <span></span><span></span><span></span><span></span><span></span>
+    </span>
+    <audio id="bg-music" loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+    </audio>
+  </button>
+
+  <!-- Rose petals container -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 1 — HERO
+  ════════════════════════════════════════════════ -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <p class="pre-title" id="hero-pre-title">You are cordially invited to celebrate the</p>
+      <h1 class="ceremony-title">Ring Ceremony</h1>
+      <div class="names-wrap">
+        <span class="name-left" id="name-left">Arhan</span>
+        <div class="ring-icon-hero">
+          <div class="ring-3d-small">
+            <div class="band"></div>
+            <div class="gem"></div>
+          </div>
+        </div>
+        <span class="name-right" id="name-right">Salomi</span>
+      </div>
+      <p class="hero-date">June 07 · 2026</p>
+      <a href="#details" class="scroll-down-btn">
+        <span>Scroll to explore</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 2 — COUNTDOWN
+  ════════════════════════════════════════════════ -->
+  <section id="countdown-section">
+    <div class="section-inner">
+      <p class="section-label">The Big Day Is</p>
+      <h2 class="section-title">Coming Soon</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="flip-unit" id="days-unit">
+          <div class="flip-card">
+            <div class="flip-top"><span id="days-tens">0</span><span id="days-ones">0</span></div>
+          </div>
+          <p class="unit-label">Days</p>
+        </div>
+        <div class="flip-sep">:</div>
+        <div class="flip-unit" id="hours-unit">
+          <div class="flip-card">
+            <div class="flip-top"><span id="hours-tens">0</span><span id="hours-ones">0</span></div>
+          </div>
+          <p class="unit-label">Hours</p>
+        </div>
+        <div class="flip-sep">:</div>
+        <div class="flip-unit" id="minutes-unit">
+          <div class="flip-card">
+            <div class="flip-top"><span id="mins-tens">0</span><span id="mins-ones">0</span></div>
+          </div>
+          <p class="unit-label">Minutes</p>
+        </div>
+        <div class="flip-sep">:</div>
+        <div class="flip-unit" id="seconds-unit">
+          <div class="flip-card">
+            <div class="flip-top"><span id="secs-tens">0</span><span id="secs-ones">0</span></div>
+          </div>
+          <p class="unit-label">Seconds</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 3 — COUPLE STORY
+  ════════════════════════════════════════════════ -->
+  <section id="story">
+    <div class="section-inner">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Two Hearts, One Promise</h2>
+      <div class="story-cards">
+        <div class="story-card" data-tilt data-tilt-glare data-tilt-max-glare="0.3" data-tilt-max="12">
+          <div class="story-card-inner">
+            <div class="story-icon">🌹</div>
+            <h3>How It Began</h3>
+            <p>Two souls who found each other at the perfect moment — in laughter, in silence, in every in-between.</p>
+          </div>
+        </div>
+        <div class="story-card story-card--center" data-tilt data-tilt-glare data-tilt-max-glare="0.4" data-tilt-max="8">
+          <div class="story-card-inner">
+            <div class="monogram-large">A <span>&</span> S</div>
+            <p class="quote">"In you, I found home."</p>
+          </div>
+        </div>
+        <div class="story-card" data-tilt data-tilt-glare data-tilt-max-glare="0.3" data-tilt-max="12">
+          <div class="story-card-inner">
+            <div class="story-icon">💍</div>
+            <h3>The Promise</h3>
+            <p>A ring is not just a circle — it is infinity. On this day, they choose forever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 4 — 3D RING SHOWCASE
+  ════════════════════════════════════════════════ -->
+  <section id="ring-showcase">
+    <div class="ring-bg-glow"></div>
+    <div class="section-inner">
+      <p class="section-label">The Symbol</p>
+      <h2 class="section-title">The Ring</h2>
+      <div class="ring-scene">
+        <div class="ring-3d" id="ring3d">
+          <div class="ring-body">
+            <div class="ring-band"></div>
+            <div class="ring-band ring-band--2"></div>
+            <div class="ring-band ring-band--3"></div>
+            <div class="ring-gem-holder">
+              <div class="ring-gem">
+                <div class="gem-facet"></div>
+                <div class="gem-facet gem-facet--2"></div>
+                <div class="gem-facet gem-facet--3"></div>
+                <div class="gem-shine"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ring-shadow"></div>
+        </div>
+      </div>
+      <p class="ring-tagline">Hover · Drag · Wonder</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 5 — EVENT DETAILS
+  ════════════════════════════════════════════════ -->
+  <section id="details">
+    <div class="section-inner">
+      <p class="section-label">You Are Invited</p>
+      <h2 class="section-title">Event Details</h2>
+      <div class="details-grid">
+        <div class="detail-card" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.2">
+          <div class="detail-icon">📅</div>
+          <h3>Date</h3>
+          <p>Wednesday</p>
+          <p class="detail-big">June 07, 2026</p>
+        </div>
+        <div class="detail-card" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.2">
+          <div class="detail-icon">⏰</div>
+          <h3>Time</h3>
+          <p>Celebrations begin at</p>
+          <p class="detail-big">5:00 PM</p>
+        </div>
+        <div class="detail-card" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.2">
+          <div class="detail-icon">📍</div>
+          <h3>Venue</h3>
+          <p>Shahi Darbar</p>
+          <p class="detail-big">Phulchab Chowk, Rajkot</p>
+        </div>
+      </div>
+
+      <!-- OpenStreetMap embed — works on GitHub Pages, no API key -->
+      <div class="map-wrap" data-tilt data-tilt-max="4" data-tilt-glare data-tilt-max-glare="0.1">
+        <div class="map-header">
+          <span>📍 Find Us Here</span>
+          <a href="https://www.openstreetmap.org/?mlat=26.9260&mlon=75.8235#map=16/26.9260/75.8235" target="_blank" rel="noopener" class="map-open-link">Open in Maps ↗</a>
+        </div>
+        <iframe
+          title="Venue Location"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=75.8135%2C26.9160%2C75.8335%2C26.9360&layer=mapnik&marker=26.9260%2C75.8235"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 6 — GALLERY
+  ════════════════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="section-inner">
+      <p class="section-label">Memories</p>
+      <h2 class="section-title">Our Moments</h2>
+      <div class="polaroid-grid">
+        <div class="polaroid" data-tilt data-tilt-max="15" data-tilt-glare data-tilt-max-glare="0.3" style="--r: -4deg">
+          <div class="polaroid-img polaroid-img--1"></div>
+          <p>Together always 🌷</p>
+        </div>
+        <div class="polaroid" data-tilt data-tilt-max="15" data-tilt-glare data-tilt-max-glare="0.3" style="--r: 3deg">
+          <div class="polaroid-img polaroid-img--2"></div>
+          <p>Our first chapter 📖</p>
+        </div>
+        <div class="polaroid" data-tilt data-tilt-max="15" data-tilt-glare data-tilt-max-glare="0.3" style="--r: -2deg">
+          <div class="polaroid-img polaroid-img--3"></div>
+          <p>Now & forever 💍</p>
+        </div>
+        <div class="polaroid" data-tilt data-tilt-max="15" data-tilt-glare data-tilt-max-glare="0.3" style="--r: 5deg">
+          <div class="polaroid-img polaroid-img--4"></div>
+          <p>Love in bloom 🌸</p>
+        </div>
+      </div>
+      <p class="gallery-note">Replace the placeholder images with your own photos!</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 7 — ACCEPTANCE RITUAL
+  ════════════════════════════════════════════════ -->
+  <section id="ritual">
+    <canvas id="confetti-canvas"></canvas>
+    <div id="ritual-burst-overlay" hidden></div>
+    <div class="section-inner">
+      <p class="section-label">Accept the Invitation</p>
+      <h2 class="section-title" id="ritual-title">Will You Join Us?</h2>
+      <p class="ritual-subtext" id="ritual-sub">Touch the ring to seal your presence</p>
+
+      <!-- The interactive ring -->
+      <div class="ritual-ring-wrap" id="ritual-ring-wrap">
+        <div class="ritual-ring-pulse"></div>
+        <div class="ritual-ring-pulse ritual-ring-pulse--2"></div>
+        <div class="ritual-ring-pulse ritual-ring-pulse--3"></div>
+        <div class="ritual-ring-btn" id="ritual-ring-btn" role="button" tabindex="0" aria-label="Accept invitation">
+          <div class="ritual-band"></div>
+          <div class="ritual-gem-holder">
+            <div class="ritual-gem">
+              <div class="ritual-gem-facet"></div>
+              <div class="ritual-gem-facet ritual-gem-facet--2"></div>
+              <div class="ritual-gem-shine"></div>
+            </div>
+          </div>
+          <span class="ritual-ring-label">TAP TO<br>ACCEPT</span>
+        </div>
+      </div>
+
+      <!-- State: accepted -->
+      <div id="ritual-accepted" class="ritual-accepted" hidden>
+        <div class="accepted-seal">
+          <svg class="accepted-seal-svg" viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#c9a84c" stroke-width="2"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          </svg>
+          <div class="accepted-seal-inner">
+            <span class="accepted-checkmark">✓</span>
+          </div>
+        </div>
+        <h3 id="accepted-heading">You're Coming! 🎉</h3>
+        <p id="accepted-msg">Your seat is reserved. We'll see you on June 07, 2026!</p>
+        <div class="accepted-details" id="accepted-details" hidden>
+          <span class="accepted-tag" id="accepted-name-tag"></span>
+          <span class="accepted-tag" id="accepted-seats-tag"></span>
+        </div>
+        <button class="ritual-share-btn" id="ritual-share-btn">
+          <span>Share Your Excitement 🎊</span>
+        </button>
+      </div>
+
+      <!-- State: declined -->
+      <div id="ritual-declined-wrap" class="ritual-declined-wrap">
+        <button class="ritual-decline-btn" id="ritual-decline-btn">I regretfully cannot attend</button>
+      </div>
+      <div id="ritual-declined" class="ritual-declined" hidden>
+        <div class="declined-icon">�</div>
+        <h3>We'll Miss You</h3>
+        <p>Your wishes will be with us on this special day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 8 — FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-seal">
+      <svg class="seal-circle" viewBox="0 0 200 200" width="200" height="200">
+        <path id="seal-text-path" d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="none"/>
+        <text class="seal-text">
+          <textPath href="#seal-text-path">✦ RING CEREMONY · JUNE 07 · 2026 · ARHAN & SALOMI ✦</textPath>
+        </text>
+      </svg>
+      <div class="seal-center">A<span>&</span>S</div>
+    </div>
+    <p class="footer-tagline">With love &amp; joy — June 07, 2026</p>
+    <p class="footer-credit">Made with 💛 for Arhan &amp; Salomi</p>
+  </footer>
+
+</body>
+</html>
