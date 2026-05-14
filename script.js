@@ -524,26 +524,22 @@
   ringBtn.addEventListener('click', acceptInvitation);
   ringBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') acceptInvitation(); });
 
+  function openWhatsApp(text) {
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+  }
+
   declineBtn.addEventListener('click', () => {
-    ringWrap.style.transition = 'opacity 0.4s ease';
-    ringWrap.style.opacity = '0';
-    declinedWrap.style.display = 'none';
-    setTimeout(() => {
-      ringWrap.style.display = 'none';
-      declinedDiv.hidden = false;
-    }, 400);
+    const name = guestName || 'Dear Guest';
+    const msg = `Assalamualaikum Arhan!\n\n I regretfully cannot attend your Ring Ceremony on June 07, 2026. Please accept my sincere apologies. Sending you both my best wishes and prayers on this beautiful occasion. May Allah bless your union.\n\nJazakAllah Khair 💛`;
+    openWhatsApp(msg);
   });
 
-  shareBtn.addEventListener('click', () => {
-    const text = `I'm attending Arhan & Salomi's Ring Ceremony on June 07, 2026! �✨`;
-    if (navigator.share) {
-      navigator.share({ title: 'Ring Ceremony', text });
-    } else {
-      navigator.clipboard.writeText(text).then(() => {
-        shareBtn.querySelector('span').textContent = 'Copied to clipboard! 📋';
-        setTimeout(() => { shareBtn.querySelector('span').textContent = 'Share Your Excitement 🎊'; }, 2500);
-      });
-    }
+  shareBtn.addEventListener('click', e => {
+    e.preventDefault();
+    const name = guestName || 'A guest';
+    const msg = `Assalamualaikum Arhan!\n\n I am SO excited to celebrate with you at your Ring Ceremony on June 07, 2026! 💍✨\n\nCannot wait to witness this beautiful moment. May Allah shower your new journey with endless blessings and barakah.\n\nSee you there, in shaa Allah! 🎉`;
+    openWhatsApp(msg);
   });
 })();
 
