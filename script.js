@@ -525,7 +525,8 @@
   ringBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') acceptInvitation(); });
 
   function openWhatsApp(text) {
-    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    const phone = '91 9104413575'; // Arhan's WhatsApp — +91 9104413575
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
     window.open(url, '_blank');
   }
 
