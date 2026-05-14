@@ -539,7 +539,7 @@
   declineBtn.addEventListener('click', () => {
     const name = guestName || 'Dear Guest';
     const recipient = toSalomi ? 'Salomi' : 'Arhan';
-    const msg = `Assalamualaikum ${recipient}!\n\nRegretfully, I cannot attend your Ring Ceremony.`;
+    const msg = `Regretfully, I cannot attend your Ring Ceremony.`;
     openWhatsApp(msg);
   });
 
@@ -547,7 +547,7 @@
     e.preventDefault();
     const name = guestName || 'A guest';
     const recipient = toSalomi ? 'Salomi' : 'Arhan';
-    const msg = `Assalamualaikum ${recipient}!\n\nThankyou for inviting me!`;
+    const msg = `Thankyou for inviting me!`;
     openWhatsApp(msg);
   });
 })();
