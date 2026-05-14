@@ -483,6 +483,10 @@
   const guestName = params.get('guest') ? decodeURIComponent(params.get('guest')) : null;
   const guestSeats = params.get('seats') ? parseInt(params.get('seats')) : null;
 
+  // WhatsApp recipient routing: ?a=1 → Arhan, ?s=1 → Salomi
+  const toArhan = params.has('a');
+  const toSalomi = params.has('s');
+
   function acceptInvitation() {
     // Screen flash
     burstOverlay.hidden = false;
@@ -525,21 +529,25 @@
   ringBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') acceptInvitation(); });
 
   function openWhatsApp(text) {
-    const phone = '91 9104413575'; // Arhan's WhatsApp — +91 9104413575
+    const phone = toSalomi
+      ? '919737693909'   // Salomi — +91 9737693909
+      : '919104413575';  // Arhan  — +91 9104413575 (default)
     const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
     window.open(url, '_blank');
   }
 
   declineBtn.addEventListener('click', () => {
     const name = guestName || 'Dear Guest';
-    const msg = `Assalamualaikum Arhan!\n\n I regretfully cannot attend your Ring Ceremony on June 07, 2026. Please accept my sincere apologies. Sending you both my best wishes and prayers on this beautiful occasion. May Allah bless your union.\n\nJazakAllah Khair 💛`;
+    const recipient = toSalomi ? 'Salomi' : 'Arhan';
+    const msg = `Assalamualaikum ${recipient}!\n\nRegretfully, I cannot attend your Ring Ceremony.`;
     openWhatsApp(msg);
   });
 
   shareBtn.addEventListener('click', e => {
     e.preventDefault();
     const name = guestName || 'A guest';
-    const msg = `Assalamualaikum Arhan!\n\n I am SO excited to celebrate with you at your Ring Ceremony on June 07, 2026! 💍✨\n\nCannot wait to witness this beautiful moment. May Allah shower your new journey with endless blessings and barakah.\n\nSee you there, in shaa Allah! 🎉`;
+    const recipient = toSalomi ? 'Salomi' : 'Arhan';
+    const msg = `Assalamualaikum ${recipient}!\n\nThankyou for inviting me!`;
     openWhatsApp(msg);
   });
 })();
