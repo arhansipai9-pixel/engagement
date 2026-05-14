@@ -273,20 +273,59 @@
   const audio = document.getElementById('bg-music');
   let playing = false;
 
-  audio.volume = 0.3;
+  audio.volume = 1;
+
+  function startMusic() {
+    audio.play().then(() => {
+      playing = true;
+      btn.classList.remove('paused');
+      btn.title = 'Pause music';
+    }).catch(() => {
+      btn.classList.add('paused');
+      btn.title = 'Play music';
+    });
+  }
 
   btn.addEventListener('click', () => {
     if (playing) {
       audio.pause();
       btn.classList.add('paused');
       btn.title = 'Play music';
+      playing = false;
     } else {
-      audio.play().catch(() => {});
-      btn.classList.remove('paused');
-      btn.title = 'Pause music';
+      startMusic();
     }
-    playing = !playing;
   });
+
+  // Entry overlay click — this is the user's first interaction, which
+  // satisfies browser autoplay policies. Fade overlay out + start music.
+  const overlay = document.getElementById('entry-overlay');
+  const ringWrap = document.querySelector('.entry-ring-wrap');
+
+  function enterSite() {
+    overlay.classList.add('exiting');
+    startMusic();
+    setTimeout(() => { overlay.style.display = 'none'; }, 1000);
+  }
+
+  if (overlay) {
+    ringWrap.addEventListener('click', enterSite);
+    ringWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enterSite(); });
+  }
+
+  // Generate twinkling stars in entry overlay
+  const starsContainer = document.querySelector('.entry-stars');
+  if (starsContainer) {
+    for (let i = 0; i < 60; i++) {
+      const star = document.createElement('div');
+      star.classList.add('entry-star');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 3) + 's';
+      star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+  }
 })();
 
 /* ─────────────────────────────────────

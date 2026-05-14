@@ -34,6 +34,164 @@ body {
 }
 
 /* ═══════════════════════════════════════════════
+   ENTRY OVERLAY
+════════════════════════════════════════════════ */
+#entry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(160deg, #0a0205 0%, var(--burgundy-dk) 40%, var(--burgundy) 70%, #1a0508 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+}
+
+#entry-overlay.exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entry-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.entry-star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold-pale);
+  border-radius: 50%;
+  opacity: 0;
+  animation: entryStarFade 3s ease-in-out infinite;
+}
+
+@keyframes entryStarFade {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50%       { opacity: 0.8; transform: scale(1.2); }
+}
+
+.entry-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 40px 24px;
+}
+
+.entry-label {
+  font-family: var(--font-script);
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(201,168,76,0.4);
+  margin-bottom: 4px;
+  animation: fadeUp 1s 0.2s both;
+}
+
+.entry-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 48px;
+  animation: fadeUp 1s 0.4s both;
+}
+
+.entry-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(160px, 35vw, 260px);
+  height: clamp(160px, 35vw, 260px);
+  margin-bottom: 32px;
+  cursor: pointer;
+  animation: fadeUp 1s 0.6s both;
+}
+
+.entry-ring-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.5);
+  animation: entryPulse 2.4s ease-out infinite;
+}
+.entry-ring-pulse--2 { animation-delay: 0.8s; border-color: rgba(201,168,76,0.3); }
+.entry-ring-pulse--3 { animation-delay: 1.6s; border-color: rgba(201,168,76,0.15); }
+
+@keyframes entryPulse {
+  0%   { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.entry-ring {
+  position: relative;
+  width: clamp(100px, 22vw, 170px);
+  height: clamp(100px, 22vw, 170px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(201,168,76,0.12), rgba(107,30,46,0.3));
+  border: 2px solid rgba(201,168,76,0.6);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 0 50px rgba(201,168,76,0.2), inset 0 0 30px rgba(201,168,76,0.05);
+}
+
+.entry-ring:hover {
+  transform: scale(1.1);
+  border-color: var(--gold);
+  box-shadow: 0 0 80px rgba(201,168,76,0.5), 0 0 140px rgba(201,168,76,0.2), inset 0 0 40px rgba(201,168,76,0.1);
+}
+
+.entry-ring:active { transform: scale(0.95); }
+
+.entry-band {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: clamp(6px, 1.5vw, 10px) solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: var(--gold-light);
+  border-bottom-color: var(--gold-dark);
+  border-left-color: var(--gold);
+  transform: rotateX(65deg);
+  box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  animation: entryBandSpin 5s linear infinite;
+}
+
+@keyframes entryBandSpin {
+  from { transform: rotateX(65deg) rotateZ(0deg); }
+  to   { transform: rotateX(65deg) rotateZ(360deg); }
+}
+
+.entry-gem {
+  position: absolute;
+  top: 12%;
+  width: clamp(14px, 3vw, 22px);
+  height: clamp(16px, 3.5vw, 26px);
+  background: linear-gradient(135deg, #e8f5ff 0%, #a8d8ea 40%, #7fbfdf 100%);
+  clip-path: polygon(50% 0%, 100% 35%, 85% 100%, 15% 100%, 0% 35%);
+  filter: drop-shadow(0 0 10px rgba(168,216,234,0.9));
+  animation: gemPulse 2s ease-in-out infinite;
+}
+
+.entry-hint {
+  font-family: var(--font-display);
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(201,168,76,0.5);
+  animation: fadeUp 1s 0.8s both, hintBounce 2s 1.2s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%       { transform: translateY(6px); opacity: 0.9; }
+}
+
+/* ═══════════════════════════════════════════════
    CURSOR CANVAS
 ════════════════════════════════════════════════ */
 #cursor-canvas {
